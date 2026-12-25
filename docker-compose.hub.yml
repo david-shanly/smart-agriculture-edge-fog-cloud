@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # Layer 3: Central Cloud Analytics & Master Dashboard
+  cloud-server:
+    image: ${DOCKER_USER:-davidshanlyv}/agri-cloud:latest
+    container_name: agri-cloud-server
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - EDGE_URL=http://edge-node:5001
+      - FOG_URL=http://fog-node:5002
+    networks:
+      - agri-iot-net
+    restart: unless-stopped
+
+  # Layer 2: Regional Fog Gateway & Autonomous Actuation Engine
+  fog-node:
+    image: ${DOCKER_USER:-davidshanlyv}/agri-fog:latest
+    container_name: agri-fog-node
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+      - CLOUD_URL=http://cloud-server:5000
+      - CLOUD_SYNC_INTERVAL_SEC=10.0
+    depends_on:
+      - cloud-server
+    networks:
+      - agri-iot-net
+    restart: unless-stopped
+
+  # Layer 1: Edge Processing, Local Anomaly Detection & Edge CDN Cache
+  edge-node:
+    image: ${DOCKER_USER:-davidshanlyv}/agri-edge:latest
+    container_name: agri-edge-node
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - FOG_URL=http://fog-node:5002
+      - CLOUD_URL=http://cloud-server:5000
+      - SUMMARY_INTERVAL_SEC=8.0
+    depends_on:
+      - fog-node
+    networks:
+      - agri-iot-net
+    restart: unless-stopped
+
+  # Layer 0: Simulated Agricultural Sensor Fleet (Soil Moisture, Temp, Humidity)
+  sensor-generator:
+    image: ${DOCKER_USER:-davidshanlyv}/agri-sensor:latest
+    container_name: agri-sensor-generator
+    environment:
+      - EDGE_URL=http://edge-node:5001
+      - SAMPLE_INTERVAL=1.5
+    depends_on:
+      - edge-node
+    networks:
+      - agri-iot-net
+    restart: unless-stopped
+
+networks:
+  agri-iot-net:
+    driver: bridge

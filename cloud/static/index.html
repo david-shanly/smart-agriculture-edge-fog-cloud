@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agriculture IoT: Edge–Fog–Cloud Architecture</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo-area">
+                <span class="icon">🌱</span>
+                <div>
+                    <h1>SmartAgri <span class="badge">Edge-Fog-Cloud</span></h1>
+                    <p class="subtitle">Hierarchical IoT Architecture & SDN Data Flow Monitor</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()">
+                    <span id="theme-icon">🌙</span> <span id="theme-text">Dark Mode</span>
+                </button>
+                <div class="status-indicator online">
+                    <span class="dot"></span>
+                    <span>System Live</span>
+                </div>
+                <div class="clock" id="live-clock">--:--:--</div>
+            </div>
+        </header>
+
+        <!-- KPI Metric Ribbon -->
+        <section class="kpi-ribbon">
+            <div class="kpi-card accent-green">
+                <div class="kpi-label">Edge Bandwidth Reduction</div>
+                <div class="kpi-value" id="kpi-reduction">-- %</div>
+                <div class="kpi-sub" id="kpi-bandwidth-details">Saved -- KB WAN traffic</div>
+            </div>
+            <div class="kpi-card accent-blue">
+                <div class="kpi-label">Raw Ingested Readings</div>
+                <div class="kpi-value" id="kpi-raw-count">0</div>
+                <div class="kpi-sub">High-frequency field sensors</div>
+            </div>
+            <div class="kpi-card accent-orange">
+                <div class="kpi-label">Edge Anomalies Filtered</div>
+                <div class="kpi-value" id="kpi-anomalies-count">0</div>
+                <div class="kpi-sub">Critical thresholds intercepted</div>
+            </div>
+            <div class="kpi-card accent-purple">
+                <div class="kpi-label">Edge CDN Cache Hits</div>
+                <div class="kpi-value" id="kpi-cache-hits">0</div>
+                <div class="kpi-sub" id="kpi-cache-ratio">Hit Ratio: 0%</div>
+            </div>
+        </section>
+
+        <!-- Architecture Flow Visualizer -->
+        <section class="section-container">
+            <h2 class="section-title"><span>📡</span> Real-Time Architecture Pipeline & Data Flow</h2>
+            <div class="architecture-grid">
+                <!-- IoT Sensors Layer -->
+                <div class="arch-layer-card" id="layer-sensors">
+                    <div class="layer-header">
+                        <span class="layer-icon">🚜</span>
+                        <div>
+                            <h3>IoT Farm Sensors</h3>
+                            <span class="layer-meta">Zone A, B, C, D</span>
+                        </div>
+                    </div>
+                    <div class="layer-body">
+                        <div class="stat-row">
+                            <span>Active Sensors:</span>
+                            <strong>12 Probes</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Sampling Rate:</span>
+                            <strong>Every 2.0s</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>Parameters:</span>
+                            <span class="tags">Moisture, Temp, Hum</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <div class="stream-line"></div>
+                    <span class="flow-label">Raw Streams</span>
+                </div>
+
+                <!-- Edge Container Layer -->
+                <div class="arch-layer-card highlight-card" id="layer-edge">
+                    <div class="layer-header">
+                        <span class="layer-icon">⚡</span>
+                        <div>
+                            <h3>Edge Container</h3>
+                            <span class="layer-meta">Port :5001 | Local Processing</span>
+                        </div>
+                    </div>
+                    <div class="layer-body">
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Real-time Anomaly Detection</strong>
+                        </div>
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Data Compression & Filtering</strong>
+                        </div>
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Edge CDN / Cache Engine</strong>
+                        </div>
+                        <div class="latency-badge edge-lat">&lt; 1 ms Local Response</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <div class="stream-line"></div>
+                    <span class="flow-label">Anomalies & Summaries Only (~90% Filtered)</span>
+                </div>
+
+                <!-- Fog Container Layer -->
+                <div class="arch-layer-card" id="layer-fog">
+                    <div class="layer-header">
+                        <span class="layer-icon">🌫️</span>
+                        <div>
+                            <h3>Fog Gateway</h3>
+                            <span class="layer-meta">Port :5002 | Regional Control</span>
+                        </div>
+                    </div>
+                    <div class="layer-body">
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Regional Multi-Zone Aggregation</strong>
+                        </div>
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Autonomous Actuator Rules</strong>
+                        </div>
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Field-level Pump Control</strong>
+                        </div>
+                        <div class="latency-badge fog-lat">~10-15 ms Field Latency</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <div class="stream-line"></div>
+                    <span class="flow-label">Aggregated Health Batches</span>
+                </div>
+
+                <!-- Cloud Container Layer -->
+                <div class="arch-layer-card" id="layer-cloud">
+                    <div class="layer-header">
+                        <span class="layer-icon">☁️</span>
+                        <div>
+                            <h3>Cloud Analytics</h3>
+                            <span class="layer-meta">Port :5000 | Global Warehouse</span>
+                        </div>
+                    </div>
+                    <div class="layer-body">
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Long-term Big Data Storage</strong>
+                        </div>
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Master CDN Origin (Reports)</strong>
+                        </div>
+                        <div class="feature-item">
+                            <span class="check">✓</span> <strong>Predictive Yield Analytics</strong>
+                        </div>
+                        <div class="latency-badge cloud-lat">~70-90 ms WAN Latency</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content 2-Column Grid -->
+        <div class="content-grid">
+            <!-- Left Column: Edge Anomaly Stream & Fog Actuations -->
+            <div class="column">
+                <!-- Edge Anomalies Box -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>⚠️ Real-Time Edge Anomaly Detection Feed</h3>
+                        <span class="badge" id="anomaly-badge">0 Alerts</span>
+                    </div>
+                    <div class="panel-body">
+                        <p class="panel-desc">Anomalies detected locally at the Edge container within milliseconds without sending nominal data upstream.</p>
+                        <div class="anomaly-list" id="anomaly-feed">
+                            <div class="empty-state">Waiting for sensor data streams...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fog Actuators & Regional State -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>🚰 Fog Regional Health & Actuation Controls</h3>
+                        <span class="badge badge-fog">Automated Decision Engine</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="zones-grid" id="zones-container">
+                            <!-- Injected by JS -->
+                        </div>
+                        <h4 class="sub-title">Recent Automated Actuations (Valves / Misters / Heaters):</h4>
+                        <div class="actuation-list" id="actuation-feed">
+                            <div class="empty-state">No actuations triggered yet.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Edge CDN Cache Tester & Why Edge Processing is Beneficial -->
+            <div class="column">
+                <!-- Edge CDN / Cache Tester -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>⚡ Edge CDN / Cache Interactive Tester</h3>
+                        <span class="badge badge-cache">CDN Caching Demo</span>
+                    </div>
+                    <div class="panel-body">
+                        <p class="panel-desc">Frequently requested farm reports (Weather, Crop Guidelines) are cached at the Edge to eliminate WAN latency and save Cloud bandwidth.</p>
+                        <div class="cdn-controls">
+                            <button class="btn btn-primary" onclick="testEdgeCache('weather')">Fetch Weather Forecast</button>
+                            <button class="btn btn-secondary" onclick="testEdgeCache('wheat')">Fetch Wheat Crop Report</button>
+                            <button class="btn btn-secondary" onclick="testEdgeCache('vineyard')">Fetch Vineyard Report</button>
+                        </div>
+                        <div class="cache-result-box" id="cache-result">
+                            <div class="cache-status-header">
+                                <span class="cache-badge" id="cache-hit-miss-badge">READY</span>
+                                <span class="cache-meta" id="cache-latency-meta">Response Latency: -- ms</span>
+                            </div>
+                            <pre class="json-viewer" id="cache-json-output">// Click a button above to test the Edge CDN Cache mechanism</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Insight: Benefits of Edge Computing -->
+                <div class="panel highlight-panel">
+                    <div class="panel-header">
+                        <h3>💡 Why Edge Processing is Essential for Smart Agriculture</h3>
+                    </div>
+                    <div class="panel-body">
+                        <ul class="benefit-list">
+                            <li>
+                                <strong>1. Drastic WAN Bandwidth Reduction:</strong> Filtering nominal data at the edge reduces Cloud upstream traffic by over <strong>85%–95%</strong>, cutting cellular/satellite data costs.
+                            </li>
+                            <li>
+                                <strong>2. Ultra-Low Latency Actuation:</strong> Critical events (e.g. frost, dry soil) trigger immediate local fog irrigation/misting in <strong>&lt; 5ms</strong>, avoiding slow cloud round trips.
+                            </li>
+                            <li>
+                                <strong>3. Offline Resilience & Fault Tolerance:</strong> If the Internet/Cloud connection drops, the Edge and Fog containers continue running autonomously.
+                            </li>
+                            <li>
+                                <strong>4. Edge CDN Acceleration:</strong> Edge caching provides sub-millisecond access to weather forecasts and agronomic guides without WAN traffic.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
